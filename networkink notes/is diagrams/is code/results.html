@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Election Results</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Public Election Results</h1>
+    <p class="muted">Verified results (prototype)</p>
+  </header>
+
+  <main class="container">
+    <section class="card" id="resultsSection">
+      <div id="resultsList">Loading...</div>
+    </section>
+
+    <section class="card small">
+      <a href="index.html">Home</a>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      const resultsList = document.getElementById('resultsList');
+      const elections = app.getAllElections();
+      if (!elections.length) { resultsList.innerHTML = '<p class="muted">No elections yet</p>'; return; }
+      resultsList.innerHTML = elections.map(e=>{
+        const tally = app.tallyElection(e.id);
+        return `<div class="resultCard"><h3>${e.name}</h3><p>${e.description||''}</p>
+          <p>Status: ${e.status}</p>
+          <ul>${tally.map(t=>`<li>${t.candidateName} (${t.party}) — ${t.votes} votes</li>`).join('')}</ul></div>`;
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

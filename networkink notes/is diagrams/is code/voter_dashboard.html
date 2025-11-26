@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Voter Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Voter Dashboard</h1>
+    <p class="muted">Welcome — manage your voting activities</p>
+  </header>
+
+  <main class="container">
+    <section id="welcomeCard" class="card">
+      <h2 id="voterName">Hello</h2>
+      <p id="voterStatus" class="muted"></p>
+      <div id="actions"></div>
+    </section>
+
+    <section class="card" id="electionsCard">
+      <h3>Available Elections</h3>
+      <div id="electionList">Loading...</div>
+    </section>
+
+    <section class="card" id="pastVotesCard">
+      <h3>Your Past Votes</h3>
+      <div id="pastVotes">No votes yet</div>
+    </section>
+
+    <section class="card small">
+      <button id="logoutBtn" class="btn">Logout</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (async () => {
+      const user = await app.currentUser();
+      if (!user) { alert('Not logged in'); location.href='index.html'; return; }
+      document.getElementById('voterName').textContent = user.name;
+      document.getElementById('voterStatus').textContent = 'Status: ' + (user.verified ? 'Verified' : 'Pending verification');
+      const elections = await app.getElectionsForConstituency(user.constituency);
+      const el = document.getElementById('electionList');
+      el.innerHTML = '';
+      if (!elections.length) el.textContent = 'No elections available for your constituency.';
+      else elections.forEach(e => {
+        const div = document.createElement('div');
+        div.className='electionItem';
+        div.innerHTML = `<strong>${e.name}</strong> <span class="muted">(${e.start} → ${e.end})</span>
+          <p>${e.description || ''}</p>
+          <p>Status: ${e.status}</p>`;
+        if (e.status === 'ongoing') {
+          const btn = document.createElement('button');
+          btn.className='btn primary';
+          btn.textContent='Vote Now';
+          btn.onclick = ()=> location.href = 'ballot.html?eid='+e.id;
+          div.appendChild(btn);
+        }
+        el.appendChild(div);
+      });
+
+      // past votes
+      const pv = app.getPastVotes(user.username);
+      const pvdiv = document.getElementById('pastVotes');
+      pvdiv.innerHTML = pv.length ? pv.map(v=>`<div class="voteRow">${v.electionName} — Candidate: ${v.candidateName} <small class="muted">(${v.timestamp})</small><br>Receipt: <code>${v.receipt}</code></div>`).join('') : 'No votes yet';
+
+      document.getElementById('logoutBtn').addEventListener('click', ()=>{ app.logout(); location.href='index.html'; });
+    })();
+  </script>
+</body>
+</html>

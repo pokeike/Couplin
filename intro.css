@@ -1,0 +1,42 @@
+/*comment */
+/* element selector: p,a,input*/
+h1{
+    color: blue;
+    text-decoration: overline;
+    text-decoration: line-through;
+}
+p{
+    text-align: center;
+}
+/* id selector: #idname */
+#par1{
+    text-align: left;
+}
+/*class selector: .classname */
+.myclass{
+    border: 1px dotted darkred;
+}
+/* universal selector -(*) */
+*{
+    font-family: cursive;
+}
+/* attribute selector: [name=value] */
+[type=button]{
+    border: none;
+    background-color: aqua;
+    padding: 12px 20px;
+    border-radius: 5px;
+}
+/* grouping selectot */
+h1 , p{
+    font-size: italic;
+}
+/* descentant selector */
+nav a{
+    font-size: 20px;
+    text-decoration: none;
+    margin: 10px;
+    color: white;
+    background-color: black;
+    padding: 10px;
+}

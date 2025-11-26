@@ -1,0 +1,36 @@
+╔════════════════════════════════════════════════════════════════╗
+║                  DIGITAL BALLOT - 2027 ELECTIONS              ║
+╠════════════════════════════════════════════════════════════════╣
+║                                                                ║
+║  Voter: JOHN KAMAU (ID: 30123456)                             ║
+║  Constituency: NAIROBI CENTRAL                                ║
+║  Election: STUDENT REPRESENTATIVE                             ║
+║                                                                ║
+║  ┌────────────────────────────────────────────────────────┐   ║
+║  │ Please select ONE candidate for Student Representative │   ║
+║  ├────────────────────────────────────────────────────────┤   ║
+║  │                                                        │   ║
+║  │ (○) MARY ATIENO                                       │   ║
+║  │     Party: Student Alliance Party                     │   ║
+║  │     [View Manifesto]   [View Profile]            │   ║
+║  │                                                        │   ║
+║  │ ( ) DAVID OTIENO                                      │   ║
+║  │     Party: Progressive Students Union                │   ║
+║  │     [View Manifesto]  [View Profile]            │   ║
+║  │                                                        │   ║
+║  │ ( ) SARAH MUTHONI                                     │   ║
+║  │     Party: Independent Candidate                      │   ║
+║  │     [View Manifesto]  [View Profile]            │   ║
+║  │                                                        │   ║
+║  └────────────────────────────────────────────────────────┘   ║
+║                                                                ║
+║  ┌────────────────────────────────────────────────────────┐   ║
+║  │ Accessibility Options                                  │   ║
+║  ├────────────────────────────────────────────────────────┤   ║
+║  │ Language: [English]  Font Size: [Medium]          │   ║
+║  │ High Contrast: [○ Off ● On]  Screen Reader: [○ Off ● On]║   ║
+║  └────────────────────────────────────────────────────────┘   ║
+║                                                                ║
+║        [BACK]              [REVIEW VOTE]       [CAST VOTE]    ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝

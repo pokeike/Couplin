@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Admin Dashboard</h1>
+    <p class="muted">Approve registrations, create elections, view audit logs</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>Pending Registrations</h3>
+      <div id="pendingList">Loading...</div>
+    </section>
+
+    <section class="card">
+      <h3>Create Election</h3>
+      <form id="createElection">
+        <label for="ename">Election name</label>
+        <input id="ename" required />
+        <label for="edesc">Description</label>
+        <textarea id="edesc"></textarea>
+        <label for="start">Start date</label>
+        <input id="start" type="date" required />
+        <label for="end">End date</label>
+        <input id="end" type="date" required />
+        <button class="btn primary">Create Election</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Audit Log</h3>
+      <div id="auditLog">Loading...</div>
+    </section>
+
+    <section class="card small">
+      <button id="adminLogout" class="btn">Logout</button>
+      <a href="results.html" class="btn">View Public Results</a>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (async () => {
+      const user = await app.currentUser();
+      if (!user || user.role !== 'admin') { alert('Admin login required'); location.href='index.html'; return; }
+
+      function refreshPending(){
+        const p = app.getPendingRegistrations();
+        const node = document.getElementById('pendingList');
+        node.innerHTML = p.length ? p.map(u=>`<div class="pendingRow"><strong>${u.name}</strong> (${u.nationalId}) — <button class="btn" data-user="${u.username}" data-act="approve">Approve</button> <button class="btn danger" data-user="${u.username}" data-act="reject">Reject</button></div>`).join('') : '<p class="muted">No pending registrations</p>';
+      }
+      refreshPending();
+      document.getElementById('pendingList').addEventListener('click', (ev)=>{
+        const btn = ev.target;
+        if (btn.dataset && btn.dataset.user) {
+          const username = btn.dataset.user;
+          const act = btn.dataset.act;
+          if (act === 'approve') { app.approveUser(username); alert('User approved'); refreshPending(); }
+          else { app.rejectUser(username); alert('User rejected'); refreshPending(); }
+        }
+      });
+
+      document.getElementById('createElection').addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        const e = {
+          name: document.getElementById('ename').value.trim(),
+          description: document.getElementById('edesc').value.trim(),
+          start: document.getElementById('start').value,
+          end: document.getElementById('end').value
+        };
+        app.createElection(e);
+        alert('Election created (add candidates in results page).');
+        document.getElementById('createElection').reset();
+      });
+
+      // audit log
+      const logs = app.getAuditLog();
+      document.getElementById('auditLog').innerHTML = logs.length ? logs.map(l=>`<div class="logRow">${l.timestamp} — <strong>${l.user||'system'}</strong> — ${l.action} — ${l.details||''}</div>`).join('') : '<p class="muted">No audit entries</p>';
+
+      document.getElementById('adminLogout').addEventListener('click', ()=>{ app.logout(); location.href='index.html'; });
+    })();
+  </script>
+</body>
+</html>

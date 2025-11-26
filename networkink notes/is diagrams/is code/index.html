@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>E-Voting System - Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>E-Voting System</h1>
+    <p class="muted">Secure, auditable, web-based voting (prototype)</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" name="username" required />
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" required />
+
+        <label for="loginRole">Role</label>
+        <select id="loginRole" name="role">
+          <option value="voter">Voter</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button type="submit" class="btn primary">Login</button>
+      </form>
+
+      <p class="small">New voter? <a href="register.html">Register here</a></p>
+    </section>
+
+    <section class="card small">
+      <h3>Demo admin</h3>
+      <p>Use <strong>admin / admin123</strong> to sign in as admin to approve users and create elections.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="results.html">View public results</a>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // quick initialization and login handler
+    app.init(); // prepare demo data
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPassword').value;
+      const role = document.getElementById('loginRole').value;
+      const ok = await app.login(u, p, role);
+      if (ok.success) {
+        if (role === 'admin') location.href = 'admin_dashboard.html';
+        else location.href = 'voter_dashboard.html';
+      } else alert('Login failed: ' + ok.message);
+    });
+  </script>
+</body>
+</html>

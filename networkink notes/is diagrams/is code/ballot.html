@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cast Vote</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Cast Your Vote</h1>
+    <p class="muted">Select your choice and confirm</p>
+  </header>
+
+  <main class="container">
+    <section class="card" id="ballotCard">
+      <div id="electionInfo">Loading...</div>
+      <form id="ballotForm">
+        <div id="candidateList"></div>
+        <div id="vvp"> </div>
+        <button type="submit" class="btn primary">Submit Vote</button>
+      </form>
+    </section>
+    <section class="card small">
+      <a href="voter_dashboard.html">Back to dashboard</a>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (async () => {
+      const params = new URLSearchParams(location.search);
+      const eid = params.get('eid');
+      const user = await app.currentUser();
+      if (!user) { alert('Not logged in'); location.href='index.html'; return; }
+      const election = app.getElectionById(eid);
+      if (!election) { alert('Election not found'); location.href='voter_dashboard.html'; return; }
+      document.getElementById('electionInfo').innerHTML = `<h2>${election.name}</h2><p>${election.description||''}</p><p>Status: ${election.status}</p>`;
+      if (election.status !== 'ongoing') {
+        document.getElementById('ballotForm').innerHTML = '<p class="muted">Voting not open.</p>';
+        return;
+      }
+      if (app.hasVoted(user.username, eid)) {
+        document.getElementById('ballotForm').innerHTML = '<p class="muted">You have already voted in this election.</p>';
+        return;
+      }
+      const cl = document.getElementById('candidateList');
+      cl.innerHTML = '';
+      election.candidates.forEach((c, idx)=>{
+        const id = 'cand_'+idx;
+        const wrap = document.createElement('div');
+        wrap.className='candidateCard';
+        wrap.innerHTML = `<input type="radio" name="candidate" id="${id}" value="${c.id}" required>
+          <label for="${id}"><strong>${c.name}</strong> — ${c.party}<br><small>${c.bio||''}</small></label>`;
+        cl.appendChild(wrap);
+      });
+
+      document.getElementById('ballotForm').addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const sel = document.querySelector('input[name="candidate"]:checked');
+        if (!sel) return alert('Select a candidate');
+        const cid = sel.value;
+        // show confirm modal (simple)
+        if (!confirm('You are about to cast your vote. This action is final. Continue?')) return;
+        // cast vote (client-side simulated encryption & store)
+        const res = await app.castVote(user.username, eid, cid);
+        if (res.success) {
+          alert('Vote cast successfully! Receipt: ' + res.receipt);
+          location.href='voter_dashboard.html';
+        } else alert('Vote failed: ' + res.message);
+      });
+    })();
+  </script>
+</body>
+</html>

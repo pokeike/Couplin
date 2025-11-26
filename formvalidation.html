@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        input, label {display:block; margin:10px auto;}
+        h1, label {text-align:center;}
+        .error {text-align:center ;color:red;}
+    </style>
+</head>
+<body>
+    <h1>Sign Up</h1>
+    <form>
+        <label>Username:</label>
+        <input type="text"name="username"id="username"
+        required placeholder="enter username">
+        <div id="userresult" class="error"></div>
+        <label>Password</label>
+  <input type="password"name="password"id="password"required placeholder="enter password">
+        <div id="passresult" class="error"></div>
+        <input type="submit" name="signup" value="signup" id="signup">
+    </form>
+    <script>
+        //form validation
+        //pick elements on the page
+        const username=document.getElementById('username');
+        const password=document.getElementById('password');
+        const signup=document.getElementById('signup');
+        const passresult=document.getElementById('passresult');
+        //check if username has only aplphabets
+        function checkUsername() {
+            //pick the username the username enters
+            let userValue=username.value;
+            //regular expression - defines a pattern in a String 
+            if(userValue.match(/^[A-Za-z]+$/)){
+                userresult.textContent = "";
+ }else{
+                userresult.textContext="username should only have alphabets";
+            }
+
+        }
+        //add event to username
+        username.addEventListener('input',checkUsername);
+
+        //check if password have atleast 8 characters
+        function checkPassword(){
+            //pick the password the user enters
+            let passValue = password.value;
+            if(passValue.length < 8){
+passresult.textContent = "Password should have 8 characters";
+            } else{
+                passresult.textContent = "";
+            }
+        }
+        //add event to check password
+        password.addEventListener('input', checkPassword);
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+╔════════════════════════════════════════════════════════════════╗
+║              VOTER VERIFIABLE PAPER AUDIT TRAIL              ║
+╠════════════════════════════════════════════════════════════════╣
+║                                                                ║
+║  YOUR VOTE HAS BEEN RECEIVED AND ENCRYPTED                 ║
+║                                                                ║
+║  ┌────────────────────────────────────────────────────────┐   ║
+║  │ VVPAT VERIFICATION CODE                               │   ║
+║  ├────────────────────────────────────────────────────────┤   ║
+║  │                                                        │   ║
+║  │   ╔═══════════════════════════════════════════╗        │   ║
+║  │   ║          VVPAT-7X9B2-K8M4N-1P            ║        │   ║
+║  │   ╚═══════════════════════════════════════════╝        │   ║
+║  │                                                        │   ║
+║  │ This unique code represents your encrypted vote       │   ║
+║  └────────────────────────────────────────────────────────┘   ║
+║                                                                ║
+║  ┌────────────────────────────────────────────────────────┐   ║
+║  │ Vote Confirmation Details                             │   ║
+║  ├────────────────────────────────────────────────────────┤   ║
+║  │ Your Selection: MARY ATIENO                         │   ║
+║  │ Election: Student Representative - Nairobi Central  │   ║
+║  │ Timestamp: 2025-10-17 14:30:22 EAT                 │   ║
+║  │ Transaction: 0x1a2b3c4d5e6f7890...                 │   ║
+║  │ Status: Successfully Recorded on Blockchain         │   ║
+║  └────────────────────────────────────────────────────────┘   ║
+║                                                                ║
+║  Save this code to verify your vote was counted correctly  ║
+║  Verify at: https://verify.elections.ke/vvpat             ║
+║                                                                ║
+║        [PRINT RECEIPT]              [FINISH]                 ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝

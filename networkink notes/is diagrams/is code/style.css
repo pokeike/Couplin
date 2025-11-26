@@ -1,0 +1,33 @@
+/* style.css - simple clean UI for prototype */
+:root{
+  --bg:#f7f9fb;
+  --card:#fff;
+  --muted:#666;
+  --primary:#1a73e8;
+  --danger:#d9534f;
+  --maxw:960px;
+  --radius:8px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:#111;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#111;line-height:1.45}
+.site-header{background:#fff;border-bottom:1px solid #e6eef9;padding:18px 8px;text-align:center}
+.site-header h1{margin:0;font-size:20px}
+.site-header .muted{color:var(--muted);margin-top:6px;font-size:13px}
+.container{max-width:var(--maxw);margin:24px auto;padding:0 16px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(12,22,39,0.04)}
+.card.small{max-width:720px}
+label{display:block;margin-top:10px;font-weight:600;font-size:13px}
+input,textarea,select{width:100%;padding:8px 10px;margin-top:6px;border:1px solid #d8e3f0;border-radius:6px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+.btn{display:inline-block;padding:8px 14px;border-radius:6px;border:0;background:#eee;color:#111;cursor:pointer;margin-top:10px}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.danger{background:var(--danger);color:#fff}
+.small{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted)}
+.electionItem{padding:10px;border-top:1px dashed #eef6ff}
+.candidateCard{padding:10px;border:1px solid #eef6ff;border-radius:6px;margin:8px 0}
+.pendingRow, .voteRow, .logRow{padding:8px;border-bottom:1px solid #f1f5f9}
+.resultCard{padding:10px;border-radius:6px;border:1px solid #eef6ff;margin-bottom:8px}
+footer.site-footer{max-width:var(--maxw);margin:0 auto;padding:10px;text-align:center;color:var(--muted)}

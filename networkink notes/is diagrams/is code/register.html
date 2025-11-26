@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Register - E-Voting</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Voter Registration</h1>
+    <p class="muted">Register to participate (pending admin verification)</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="regForm">
+        <label for="fullName">Full name</label>
+        <input id="fullName" required />
+
+        <label for="nationalId">National ID</label>
+        <input id="nationalId" required />
+
+        <label for="dob">Date of birth</label>
+        <input id="dob" type="date" required />
+
+        <label for="constituency">Constituency</label>
+        <input id="constituency" required />
+
+        <label for="regUsername">Choose username</label>
+        <input id="regUsername" required />
+
+        <label for="regPassword">Choose password</label>
+        <input id="regPassword" type="password" required />
+
+        <button class="btn primary" type="submit">Register</button>
+      </form>
+      <p class="small">After registration an admin must approve your account before you can vote.</p>
+      <p><a href="index.html">Back to Login</a></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('fullName').value.trim(),
+        nationalId: document.getElementById('nationalId').value.trim(),
+        dob: document.getElementById('dob').value,
+        constituency: document.getElementById('constituency').value.trim(),
+        username: document.getElementById('regUsername').value.trim(),
+        password: document.getElementById('regPassword').value
+      };
+      const res = await app.registerVoter(data);
+      if (res.success) {
+        alert('Registered. Waiting admin approval.');
+        location.href = 'index.html';
+      } else alert('Registration error: ' + res.message);
+    });
+  </script>
+</body>
+</html>
